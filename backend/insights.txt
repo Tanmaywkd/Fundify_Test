@@ -1,0 +1,113 @@
+# Analytical Insights Calculation Guide
+
+This document explains how each analytical insight displayed in the Mutual Fund Dashboard is calculated based on historical NAV data.
+
+---
+
+## 1. Change (%)
+**Formula:**
+Change (%) = ((Latest NAV - First NAV) / First NAV) × 100
+
+**Explanation:**
+Shows the percentage change in NAV over the selected period.
+
+---
+
+## 2. Volatility (%)
+**Formula:**
+Volatility = (Standard Deviation of NAVs / Mean of NAVs) × 100
+
+**Steps:**
+1. Calculate the mean of all NAV values.
+2. Compute the standard deviation.
+3. Divide standard deviation by mean and multiply by 100.
+
+**Interpretation:**
+Higher volatility → more price fluctuation (riskier investment).
+
+---
+
+## 3. Sharpe Ratio
+**Formula:**
+Sharpe Ratio = (Mean Return - Risk-Free Rate) / Standard Deviation of Returns
+
+**Assumption:**
+Risk-Free Rate = 0 (for simplicity in this project).
+
+**Simplified Formula Used:**
+Sharpe Ratio ≈ Mean Return / (Volatility / 100)
+
+**Interpretation:**
+- Higher Sharpe Ratio indicates better risk-adjusted returns.
+- Negative Sharpe Ratio means performance below risk-free rate.
+
+---
+
+## 4. Maximum Drawdown (%)
+**Formula:**
+Max Drawdown = Max[(Peak NAV - Subsequent NAV) / Peak NAV] × 100
+
+**Explanation:**
+Measures the largest drop from a peak to a trough in NAV value.
+Represents downside risk.
+
+---
+
+## 5. Risk Rating
+**Logic:**
+- Low Risk: Volatility < 8% and Max Drawdown < 8%
+- Moderate Risk: Volatility or Max Drawdown between 8% and 15%
+- High Risk: Volatility or Max Drawdown > 15%
+
+**Interpretation:**
+Risk rating is a qualitative label derived from volatility and drawdown.
+
+---
+
+## 6. Open Interest (Simulated)
+**Formula:**
+Open Interest ≈ 1000 + (Momentum × 25)
+
+**Where:**
+Momentum = ((NAVₜ - NAVₜ₋₅) / NAVₜ₋₅) × 100
+
+**Purpose:**
+Simulated metric to mimic investor participation; increases with upward trend.
+
+---
+
+## 7. Assets Under Management (AUM)
+**Formula:**
+AUM ≈ Latest NAV × 100,000 + Random Adjustment (for demo purposes)
+
+**Explanation:**
+Simulated AUM for each fund — real-world AUM is fetched from AMFI in production setups.
+
+---
+
+## 8. Net Inflow / Outflow (₹)
+**Formula:**
+Net Flow ≈ (AUM × Change%) / 2
+
+**Interpretation:**
+Estimates the cash flow into or out of the fund based on NAV movement.
+
+---
+
+# Summary Table
+
+| Metric              | Formula / Logic                                                                 | Type      |
+|---------------------|----------------------------------------------------------------------------------|-----------|
+| Change (%)          | ((Latest - First) / First) × 100                                                 | Derived   |
+| Volatility (%)      | (Std Dev / Mean) × 100                                                           | Statistical |
+| Sharpe Ratio        | Mean Return / (Volatility / 100)                                                 | Derived   |
+| Max Drawdown (%)    | Max[(Peak - Trough) / Peak] × 100                                                | Statistical |
+| Risk Rating         | Based on Volatility & Drawdown thresholds                                        | Heuristic |
+| Open Interest       | 1000 + (Momentum × 25)                                                           | Simulated |
+| AUM (₹)             | Latest NAV × 100,000 + random offset                                             | Simulated |
+| Net Inflow/Outflow  | (AUM × Change%) / 2                                                              | Derived   |
+
+---
+
+**Note:**  
+These metrics are designed for visualization and learning purposes — not for real investment decisions. Real-world mutual fund analytics use adjusted NAVs, benchmark comparisons, and time-weighted returns.
